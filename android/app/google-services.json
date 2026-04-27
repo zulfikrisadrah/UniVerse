@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "826966578160",
+    "project_id": "university-life-simulato-197eb",
+    "storage_bucket": "university-life-simulato-197eb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:826966578160:android:02138409a3de046cb88335",
+        "android_client_info": {
+          "package_name": "com.example.university_life_simulator"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAMYokrpostVM2L1zjOKkbpjISo2YU3zfg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
