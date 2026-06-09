@@ -3,6 +3,7 @@
 import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
 import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, kIsWeb, TargetPlatform;
+import 'firebase_keys.dart';
 
 /// Default [FirebaseOptions] for use with your Firebase apps.
 ///
@@ -41,7 +42,7 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyBmau83BVM8PkgUZN97Xzrv4tEmem_wQ1w',
+    apiKey: FirebaseKeys.webApiKey,
     appId: '1:826966578160:web:0fee2488dd26c1feb88335',
     messagingSenderId: '826966578160',
     projectId: 'university-life-simulato-197eb',
@@ -51,7 +52,7 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyAMYokrpostVM2L1zjOKkbpjISo2YU3zfg',
+    apiKey: FirebaseKeys.androidApiKey,
     appId: '1:826966578160:android:02138409a3de046cb88335',
     messagingSenderId: '826966578160',
     projectId: 'university-life-simulato-197eb',
@@ -59,7 +60,7 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyAurkDk-JBsdF6inqnzKNhb6wQTEolmRHk',
+    apiKey: FirebaseKeys.iosApiKey,
     appId: '1:826966578160:ios:b4c96d8a64c596feb88335',
     messagingSenderId: '826966578160',
     projectId: 'university-life-simulato-197eb',
@@ -68,7 +69,7 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyAurkDk-JBsdF6inqnzKNhb6wQTEolmRHk',
+    apiKey: FirebaseKeys.macosApiKey,
     appId: '1:826966578160:ios:b4c96d8a64c596feb88335',
     messagingSenderId: '826966578160',
     projectId: 'university-life-simulato-197eb',
@@ -77,7 +78,7 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyBmau83BVM8PkgUZN97Xzrv4tEmem_wQ1w',
+    apiKey: FirebaseKeys.windowsApiKey,
     appId: '1:826966578160:web:96243425153d1f94b88335',
     messagingSenderId: '826966578160',
     projectId: 'university-life-simulato-197eb',

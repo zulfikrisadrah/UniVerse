@@ -17,13 +17,13 @@ class ArcadeHub extends StatelessWidget {
     return Consumer<GameManager>(
       builder: (context, gameManager, child) {
         final player = gameManager.currentPlayer;
-        
+
         if (player == null) {
           return const Scaffold(
             body: Center(child: CircularProgressIndicator()),
           );
         }
-        
+
         return Scaffold(
           backgroundColor: const Color(0xFF0F172A),
           extendBodyBehindAppBar: true,
@@ -55,23 +55,29 @@ class ArcadeHub extends StatelessWidget {
               Positioned(
                 bottom: 100,
                 left: -50,
-                child: Icon(Icons.blur_on, size: 200, color: Colors.white.withOpacity(0.02)),
+                child: Icon(Icons.blur_on,
+                    size: 200, color: Colors.white.withOpacity(0.02)),
               ),
               SafeArea(
                 child: Column(
                   children: [
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 20, vertical: 10),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
-                          _buildHUDStat('ENERGY', '${player.energy.toStringAsFixed(0)}%', Colors.redAccent, Icons.bolt),
+                          _buildHUDStat(
+                              'ENERGY',
+                              '${player.energy.toStringAsFixed(0)}%',
+                              Colors.redAccent,
+                              Icons.bolt),
                           const SizedBox(width: 20),
-                          _buildHUDStat('MONEY', player.formattedMoney, Colors.greenAccent, Icons.euro_symbol),
+                          _buildHUDStat('MONEY', player.formattedMoney,
+                              Colors.greenAccent, Icons.account_balance_wallet),
                         ],
                       ),
                     ),
-
                     Expanded(
                       child: SingleChildScrollView(
                         padding: const EdgeInsets.fromLTRB(20, 10, 20, 80),
@@ -95,11 +101,20 @@ class ArcadeHub extends StatelessWidget {
                                     ),
                                   ),
                                   const SizedBox(height: 20),
-                                  _buildHUDInfoRow(Icons.bolt, 'Game Cost', '10 ENERGY', Colors.redAccent),
+                                  _buildHUDInfoRow(Icons.bolt, 'Game Cost',
+                                      '10 ENERGY', Colors.redAccent),
                                   const SizedBox(height: 12),
-                                  _buildHUDInfoRow(Icons.timer, 'Time Limit', '30 SECONDS / QUESTION', Colors.orangeAccent),
+                                  _buildHUDInfoRow(
+                                      Icons.timer,
+                                      'Time Limit',
+                                      '30 SECONDS / QUESTION',
+                                      Colors.orangeAccent),
                                   const SizedBox(height: 12),
-                                  _buildHUDInfoRow(Icons.euro_symbol, 'Rewards / Correct Answer', 'RP 5K & 3 TROPHIES', Colors.greenAccent),
+                                  _buildHUDInfoRow(
+                                      Icons.euro_symbol,
+                                      'Rewards / Correct Answer',
+                                      'RP 5K & 3 TROPHIES',
+                                      Colors.greenAccent),
                                 ],
                               ),
                             ),
@@ -109,7 +124,8 @@ class ArcadeHub extends StatelessWidget {
                               children: [
                                 Row(
                                   children: const [
-                                    Icon(Icons.terminal, size: 14, color: Colors.white38),
+                                    Icon(Icons.terminal,
+                                        size: 14, color: Colors.white38),
                                     SizedBox(width: 8),
                                     Text(
                                       'SELECT CATEGORY',
@@ -123,13 +139,16 @@ class ArcadeHub extends StatelessWidget {
                                   ],
                                 ),
                                 IconButton(
-                                  icon: const Icon(Icons.settings, size: 18, color: Colors.white38),
+                                  icon: const Icon(Icons.settings,
+                                      size: 18, color: Colors.white38),
                                   padding: EdgeInsets.zero,
                                   constraints: const BoxConstraints(),
                                   onPressed: () {
                                     Navigator.push(
                                       context,
-                                      MaterialPageRoute(builder: (_) => const TriviaSettingsScreen()),
+                                      MaterialPageRoute(
+                                          builder: (_) =>
+                                              const TriviaSettingsScreen()),
                                     );
                                   },
                                 ),
@@ -139,15 +158,22 @@ class ArcadeHub extends StatelessWidget {
                             GridView.builder(
                               shrinkWrap: true,
                               physics: const NeverScrollableScrollPhysics(),
-                              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                              gridDelegate:
+                                  const SliverGridDelegateWithFixedCrossAxisCount(
                                 crossAxisCount: 2,
                                 childAspectRatio: 1.1,
                                 crossAxisSpacing: 16,
                                 mainAxisSpacing: 16,
                               ),
-                              itemCount: TriviaCategory.values.where((c) => player.enabledTriviaCategories.contains(c.slug)).length,
+                              itemCount: TriviaCategory.values
+                                  .where((c) => player.enabledTriviaCategories
+                                      .contains(c.slug))
+                                  .length,
                               itemBuilder: (context, index) {
-                                final filtered = TriviaCategory.values.where((c) => player.enabledTriviaCategories.contains(c.slug)).toList();
+                                final filtered = TriviaCategory.values
+                                    .where((c) => player.enabledTriviaCategories
+                                        .contains(c.slug))
+                                    .toList();
                                 final category = filtered[index];
                                 return _buildHUDCategoryCard(context, category);
                               },
@@ -172,7 +198,11 @@ class ArcadeHub extends StatelessWidget {
       children: [
         Text(
           label,
-          style: TextStyle(color: color.withOpacity(0.5), fontSize: 10, fontWeight: FontWeight.w900, letterSpacing: 1),
+          style: TextStyle(
+              color: color.withOpacity(0.5),
+              fontSize: 10,
+              fontWeight: FontWeight.w900,
+              letterSpacing: 1),
         ),
         const SizedBox(height: 2),
         Row(
@@ -182,7 +212,10 @@ class ArcadeHub extends StatelessWidget {
             const SizedBox(width: 6),
             Text(
               value,
-              style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w900),
+              style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w900),
             ),
           ],
         ),
@@ -190,21 +223,32 @@ class ArcadeHub extends StatelessWidget {
     );
   }
 
-  Widget _buildStatLine(String label, String value, Color color, double percent) {
+  Widget _buildStatLine(
+      String label, String value, Color color, double percent) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(label, style: const TextStyle(color: Colors.white38, fontSize: 9, fontWeight: FontWeight.w900, letterSpacing: 1)),
-            Text(value, style: TextStyle(color: color, fontSize: 10, fontWeight: FontWeight.w900)),
+            Text(label,
+                style: const TextStyle(
+                    color: Colors.white38,
+                    fontSize: 9,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 1)),
+            Text(value,
+                style: TextStyle(
+                    color: color, fontSize: 10, fontWeight: FontWeight.w900)),
           ],
         ),
         const SizedBox(height: 6),
         Stack(
           children: [
-            Container(height: 4, decoration: AppTheme.progressBarBack.copyWith(color: Colors.white12)),
+            Container(
+                height: 4,
+                decoration:
+                    AppTheme.progressBarBack.copyWith(color: Colors.white12)),
             AnimatedContainer(
               duration: const Duration(milliseconds: 500),
               height: 4,
@@ -217,7 +261,8 @@ class ArcadeHub extends StatelessWidget {
     );
   }
 
-  Widget _buildHUDInfoRow(IconData icon, String label, String value, Color color) {
+  Widget _buildHUDInfoRow(
+      IconData icon, String label, String value, Color color) {
     return Row(
       children: [
         Container(
@@ -229,14 +274,22 @@ class ArcadeHub extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(label, style: const TextStyle(color: Colors.white38, fontSize: 10, fontWeight: FontWeight.bold)),
-            Text(value, style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w900)),
+            Text(label,
+                style: const TextStyle(
+                    color: Colors.white38,
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold)),
+            Text(value,
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w900)),
           ],
         ),
       ],
     );
   }
-  
+
   Widget _buildHUDCategoryCard(BuildContext context, TriviaCategory category) {
     final gameManager = GameManager.instance;
     final isOffline = gameManager.isOffline;
@@ -247,7 +300,9 @@ class ArcadeHub extends StatelessWidget {
     return Container(
       decoration: AppTheme.glassCard.copyWith(
         border: Border.all(
-          color: isBlocked ? Colors.redAccent.withOpacity(0.2) : Colors.white.withOpacity(0.05),
+          color: isBlocked
+              ? Colors.redAccent.withOpacity(0.2)
+              : Colors.white.withOpacity(0.05),
         ),
       ),
       child: Material(
@@ -273,24 +328,35 @@ class ArcadeHub extends StatelessWidget {
               const SizedBox(height: 4),
               if (showOfflineBadge)
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                  decoration: AppTheme.tagDecoration(Colors.greenAccent).copyWith(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  decoration:
+                      AppTheme.tagDecoration(Colors.greenAccent).copyWith(
                     borderRadius: BorderRadius.circular(4),
                   ),
                   child: const Text(
                     'READY OFFLINE',
-                    style: TextStyle(color: Colors.greenAccent, fontSize: 7, fontWeight: FontWeight.w900),
+                    style: TextStyle(
+                        color: Colors.greenAccent,
+                        fontSize: 7,
+                        fontWeight: FontWeight.w900),
                   ),
                 )
               else if (isBlocked)
                 const Text(
                   'OFFLINE (LOCKED)',
-                  style: TextStyle(color: Colors.redAccent, fontSize: 7, fontWeight: FontWeight.w900),
+                  style: TextStyle(
+                      color: Colors.redAccent,
+                      fontSize: 7,
+                      fontWeight: FontWeight.w900),
                 )
               else
                 const Text(
                   '> Play Now',
-                  style: TextStyle(color: Colors.blueAccent, fontSize: 8, fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                      color: Colors.blueAccent,
+                      fontSize: 8,
+                      fontWeight: FontWeight.bold),
                 ),
             ],
           ),
@@ -298,11 +364,11 @@ class ArcadeHub extends StatelessWidget {
       ),
     );
   }
-  
+
   void _onCategorySelected(BuildContext context, TriviaCategory category) {
     final gameManager = GameManager.instance;
     final player = gameManager.currentPlayer;
-    
+
     if (player == null) return;
 
     final isOffline = gameManager.isOffline;
@@ -318,7 +384,11 @@ class ArcadeHub extends StatelessWidget {
               Expanded(
                 child: Text(
                   'NETWORKING ERROR: CONNECTION REQUIRED TO DOWNLOAD THIS CATEGORY.',
-                  style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 11, letterSpacing: 1),
+                  style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w900,
+                      fontSize: 11,
+                      letterSpacing: 1),
                 ),
               ),
             ],
@@ -333,7 +403,7 @@ class ArcadeHub extends StatelessWidget {
       );
       return;
     }
-    
+
     if (player.energy < GameBalance.arcadeEnergyCost) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -344,7 +414,11 @@ class ArcadeHub extends StatelessWidget {
               Expanded(
                 child: Text(
                   'NOT ENOUGH ENERGY! 10 ENERGY REQUIRED.',
-                  style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 11, letterSpacing: 1),
+                  style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w900,
+                      fontSize: 11,
+                      letterSpacing: 1),
                 ),
               ),
             ],
@@ -359,7 +433,7 @@ class ArcadeHub extends StatelessWidget {
       );
       return;
     }
-    
+
     Navigator.push(
       context,
       MaterialPageRoute(

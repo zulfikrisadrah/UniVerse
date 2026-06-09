@@ -183,7 +183,7 @@ class GameBalance {
   // Trophies per activity
   static const int trophiesPerStudySession = 5;
   static const int trophiesPerPreTest = 20;
-  static const int trophiesPerExamPass = 50;
+  static const int trophiesPerExamPass = 20;
   static const int trophiesPerUpgrade = 50;
   static const int trophiesPerSemesterComplete = 100;
   

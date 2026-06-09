@@ -64,27 +64,38 @@ class GameManager extends ChangeNotifier with WidgetsBindingObserver {
   
   Future<void> initializeWithPlayer(String uid) async {
     try {
-      final dynamic connectivityResult = await Connectivity().checkConnectivity().timeout(
-        const Duration(seconds: 5),
-        onTimeout: () => ConnectivityResult.none,
-      );
-      
-      if (connectivityResult is List) {
-        _isOffline = connectivityResult.isEmpty || connectivityResult.contains(ConnectivityResult.none);
-      } else {
-        _isOffline = connectivityResult == ConnectivityResult.none;
+      ConnectivityResult connectivityResult = ConnectivityResult.none;
+      try {
+        connectivityResult = await Connectivity().checkConnectivity().timeout(
+          const Duration(seconds: 3),
+          onTimeout: () => ConnectivityResult.none,
+        );
+      } catch (e) {
+        debugPrint('GameManager: Connectivity check failed: $e');
       }
-
-      if (_isOffline) {
-        _currentPlayer = DatabaseService.instance.getPlayer(uid);
-        debugPrint('GameManager: Offline Mode - Loaded from local Hive');
+      
+      final bool hasNetwork = connectivityResult != ConnectivityResult.none;
+      debugPrint('GameManager: Initial connectivity: $connectivityResult (hasNetwork=$hasNetwork)');
+      
+      // Attempt to sync with cloud if network is available.
+      if (hasNetwork) {
+        try {
+          final stopwatch = Stopwatch()..start();
+          _currentPlayer = await DatabaseService.instance.syncWithCloud(uid).timeout(const Duration(seconds: 8));
+          stopwatch.stop();
+          debugPrint('GameManager: Online Mode - Sync completed in ${stopwatch.elapsedMilliseconds}ms');
+          
+          _isOffline = false;
+          AcademicService().syncWithFirestore();
+        } catch (e) {
+          debugPrint('GameManager: Cloud sync failed ($e). Falling back to local Hive.');
+          _currentPlayer = DatabaseService.instance.getPlayer(uid);
+          _isOffline = true;
+        }
       } else {
-        final stopwatch = Stopwatch()..start();
-        _currentPlayer = await DatabaseService.instance.syncWithCloud(uid);
-        stopwatch.stop();
-        debugPrint('GameManager: Online Mode - Sync completed in ${stopwatch.elapsedMilliseconds}ms');
-        
-        AcademicService().syncWithFirestore();
+        debugPrint('GameManager: No network. Starting in offline mode.');
+        _currentPlayer = DatabaseService.instance.getPlayer(uid);
+        _isOffline = true;
       }
       
       if (_currentPlayer != null) {
@@ -164,9 +175,12 @@ class GameManager extends ChangeNotifier with WidgetsBindingObserver {
   // Setup listener for real-time connectivity changes to handle offline/online transitions
   void _setupConnectivityListener() {
     _connectivitySubscription?.cancel();
-    _connectivitySubscription = Connectivity().onConnectivityChanged.listen((result) {
+    _connectivitySubscription = Connectivity().onConnectivityChanged.listen((ConnectivityResult result) {
       final wasOffline = _isOffline;
-      _isOffline = result == ConnectivityResult.none;
+      final bool hasNetwork = result != ConnectivityResult.none;
+      _isOffline = !hasNetwork;
+      
+      debugPrint('GameManager: Connectivity changed: $result (hasNetwork=$hasNetwork, wasOffline=$wasOffline, isOffline=$_isOffline)');
       
       if (wasOffline && !_isOffline) {
         debugPrint('GameManager: Connection restored. Syncing with cloud...');
@@ -1192,7 +1206,6 @@ class GameManager extends ChangeNotifier with WidgetsBindingObserver {
     return true;
   }
 
-  
   // ============================================================================
   // FITUR: DATABASE SAVING WRAPPERS (Penyimpanan Data — Granular)
   // Wrapper untuk menyimpan data ke Hive (lokal) + Firestore (cloud, fire-and-forget).

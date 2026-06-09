@@ -17,7 +17,8 @@ class CanteenScreen extends StatelessWidget {
         if (player == null) {
           return const Scaffold(
             backgroundColor: Color(0xFF0F172A),
-            body: Center(child: CircularProgressIndicator(color: Colors.blueAccent)),
+            body: Center(
+                child: CircularProgressIndicator(color: Colors.blueAccent)),
           );
         }
 
@@ -49,44 +50,52 @@ class CanteenScreen extends StatelessWidget {
                   decoration: AppTheme.ambientDecoration(Colors.greenAccent),
                 ),
               ),
-
               SafeArea(
                 child: Column(
                   children: [
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              _buildHUDStat('ENERGY', '${player.energy.toStringAsFixed(0)}%', Colors.redAccent, Icons.bolt),
-                              const SizedBox(width: 20),
-                              _buildHUDStat('MONEY', player.formattedMoney, Colors.greenAccent, Icons.euro_symbol),
-                            ],
-                          ),
-                        ),
-
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 20, vertical: 10),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          _buildHUDStat(
+                              'ENERGY',
+                              '${player.energy.toStringAsFixed(0)}%',
+                              Colors.redAccent,
+                              Icons.bolt),
+                          const SizedBox(width: 20),
+                          _buildHUDStat('MONEY', player.formattedMoney,
+                              Colors.greenAccent, Icons.account_balance_wallet),
+                        ],
+                      ),
+                    ),
                     const SizedBox(height: 20),
-                    
                     const Padding(
                       padding: EdgeInsets.symmetric(horizontal: 24),
                       child: Row(
                         children: [
-                          Icon(Icons.restaurant_menu, size: 12, color: Colors.white38),
+                          Icon(Icons.restaurant_menu,
+                              size: 12, color: Colors.white38),
                           SizedBox(width: 8),
                           Text(
                             'MENU',
-                            style: TextStyle(color: Colors.white38, fontSize: 12, fontWeight: FontWeight.bold, letterSpacing: 1.5),
+                            style: TextStyle(
+                                color: Colors.white38,
+                                fontSize: 12,
+                                fontWeight: FontWeight.bold,
+                                letterSpacing: 1.5),
                           ),
                         ],
                       ),
                     ),
                     const SizedBox(height: 12),
-
                     Expanded(
                       child: GridView.builder(
                         padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
                         itemCount: canteenFoods.length,
-                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 2,
                           crossAxisSpacing: 12,
                           mainAxisSpacing: 12,
@@ -94,8 +103,11 @@ class CanteenScreen extends StatelessWidget {
                         ),
                         itemBuilder: (context, index) {
                           final food = canteenFoods[index];
-                          final isBuffActiveForFood = food.rewardBonus != null && player.isRewardBonusActive;
-                          final canBuy = player.money >= food.price && !isBuffActiveForFood;
+                          final isBuffActiveForFood =
+                              food.rewardBonus != null &&
+                                  player.isRewardBonusActive;
+                          final canBuy = player.money >= food.price &&
+                              !isBuffActiveForFood;
 
                           return _buildFoodItem(
                             context,
@@ -123,7 +135,11 @@ class CanteenScreen extends StatelessWidget {
       children: [
         Text(
           label,
-          style: TextStyle(color: color.withOpacity(0.5), fontSize: 10, fontWeight: FontWeight.w900, letterSpacing: 1),
+          style: TextStyle(
+              color: color.withOpacity(0.5),
+              fontSize: 10,
+              fontWeight: FontWeight.w900,
+              letterSpacing: 1),
         ),
         const SizedBox(height: 2),
         Row(
@@ -133,7 +149,10 @@ class CanteenScreen extends StatelessWidget {
             const SizedBox(width: 6),
             Text(
               value,
-              style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w900),
+              style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w900),
             ),
           ],
         ),
@@ -152,7 +171,9 @@ class CanteenScreen extends StatelessWidget {
     final bool isDisabled = !isAffordable || isBuffConflict;
 
     return InkWell(
-      onTap: isDisabled ? () => _handleDisabledTap(context, isAffordable, isBuffConflict) : () => _buyFood(context, gameManager, food),
+      onTap: isDisabled
+          ? () => _handleDisabledTap(context, isAffordable, isBuffConflict)
+          : () => _buyFood(context, gameManager, food),
       borderRadius: BorderRadius.circular(16),
       child: Container(
         decoration: AppTheme.glassCard,
@@ -178,12 +199,13 @@ class CanteenScreen extends StatelessWidget {
                   style: TextStyle(
                     fontWeight: FontWeight.w900,
                     fontSize: 12,
-                    color: isAffordable ? Colors.greenAccent : Colors.redAccent.withOpacity(0.5),
+                    color: isAffordable
+                        ? Colors.greenAccent
+                        : Colors.redAccent.withOpacity(0.5),
                   ),
                 ),
               ],
             ),
-            
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -203,9 +225,14 @@ class CanteenScreen extends StatelessWidget {
                   spacing: 4,
                   runSpacing: 4,
                   children: [
-                    _buildHUDTag('+${food.energyRestore.toInt()}% ENERGY', Colors.redAccent),
+                    _buildHUDTag('+${food.energyRestore.toInt()}% ENERGY',
+                        Colors.redAccent),
                     if (food.rewardBonus != null)
-                      _buildHUDTag('+${(food.rewardBonus! * 100).toInt()}% REWARD', isBuffConflict ? Colors.white24 : Colors.orangeAccent),
+                      _buildHUDTag(
+                          '+${(food.rewardBonus! * 100).toInt()}% REWARD',
+                          isBuffConflict
+                              ? Colors.white24
+                              : Colors.orangeAccent),
                   ],
                 ),
               ],
@@ -216,7 +243,8 @@ class CanteenScreen extends StatelessWidget {
     );
   }
 
-  void _handleDisabledTap(BuildContext context, bool isAffordable, bool isBuffConflict) {
+  void _handleDisabledTap(
+      BuildContext context, bool isAffordable, bool isBuffConflict) {
     if (isBuffConflict) {
       _showHUDError(context, 'A BUFF IS ALREADY ACTIVE!');
     } else if (!isAffordable) {
@@ -230,26 +258,34 @@ class CanteenScreen extends StatelessWidget {
       decoration: AppTheme.tagDecoration(color),
       child: Text(
         text,
-        style: TextStyle(fontSize: 8, fontWeight: FontWeight.w900, color: color),
+        style:
+            TextStyle(fontSize: 8, fontWeight: FontWeight.w900, color: color),
       ),
     );
   }
 
   IconData _getFoodIcon(String id) {
     switch (id) {
-      case 'nasi_murah': return Icons.rice_bowl;
-      case 'nasi_lauk': return Icons.lunch_dining;
-      case 'nasi_komplit': return Icons.dinner_dining;
-      case 'kopi': return Icons.coffee;
-      case 'snack': return Icons.fastfood;
-      case 'nasi_spesial': return Icons.star;
-      default: return Icons.restaurant;
+      case 'nasi_murah':
+        return Icons.rice_bowl;
+      case 'nasi_lauk':
+        return Icons.lunch_dining;
+      case 'nasi_komplit':
+        return Icons.dinner_dining;
+      case 'kopi':
+        return Icons.coffee;
+      case 'snack':
+        return Icons.fastfood;
+      case 'nasi_spesial':
+        return Icons.star;
+      default:
+        return Icons.restaurant;
     }
   }
 
-  void _buyFood(BuildContext context, GameManager gameManager, FoodData food) async {
+  void _buyFood(
+      BuildContext context, GameManager gameManager, FoodData food) async {
     final player = gameManager.currentPlayer!;
-    
 
     if (player.money < food.price) {
       _showHUDError(context, 'NOT ENOUGH MONEY!');
@@ -283,10 +319,17 @@ class CanteenScreen extends StatelessWidget {
                 children: [
                   const Divider(color: Colors.white12, height: 1),
                   const SizedBox(height: 12),
-                  _buildDialogStat('Price', PlayerModel.formatCurrency(food.price), Colors.blueAccent),
-                  _buildDialogStat('Energy Recovery', '+${food.energyRestore.toInt()}%', Colors.greenAccent),
+                  _buildDialogStat(
+                      'Price',
+                      PlayerModel.formatCurrency(food.price),
+                      Colors.blueAccent),
+                  _buildDialogStat('Energy Recovery',
+                      '+${food.energyRestore.toInt()}%', Colors.greenAccent),
                   if (food.rewardBonus != null)
-                    _buildDialogStat('Reward Bonus', '+${(food.rewardBonus! * 100).toInt()}%', Colors.orangeAccent),
+                    _buildDialogStat(
+                        'Reward Bonus',
+                        '+${(food.rewardBonus! * 100).toInt()}%',
+                        Colors.orangeAccent),
                 ],
               ),
               actions: [
@@ -300,7 +343,8 @@ class CanteenScreen extends StatelessWidget {
                     Navigator.pop(context);
                     final success = await gameManager.buyFood(food);
                     if (!success && context.mounted) {
-                      if (food.rewardBonus != null && player.isRewardBonusActive) {
+                      if (food.rewardBonus != null &&
+                          player.isRewardBonusActive) {
                         _showHUDError(context, 'A BUFF IS ALREADY ACTIVE!');
                       } else if (player.money < food.price) {
                         _showHUDError(context, 'NOT ENOUGH MONEY!');
@@ -324,8 +368,14 @@ class CanteenScreen extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label.toUpperCase(), style: const TextStyle(color: Colors.white38, fontSize: 12, fontWeight: FontWeight.bold)),
-          Text(value, style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w900)),
+          Text(label.toUpperCase(),
+              style: const TextStyle(
+                  color: Colors.white38,
+                  fontSize: 12,
+                  fontWeight: FontWeight.bold)),
+          Text(value,
+              style: TextStyle(
+                  color: color, fontSize: 12, fontWeight: FontWeight.w900)),
         ],
       ),
     );
@@ -341,7 +391,11 @@ class CanteenScreen extends StatelessWidget {
             Expanded(
               child: Text(
                 message.toUpperCase(),
-                style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 12, letterSpacing: 1),
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w900,
+                    fontSize: 12,
+                    letterSpacing: 1),
               ),
             ),
           ],
