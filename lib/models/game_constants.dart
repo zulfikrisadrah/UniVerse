@@ -43,7 +43,7 @@ class SideJobData {
   final double upgradeCost;
   final int maxWorkMinutesPerDay;
   final double failureChance;
-  
+
   const SideJobData({
     required this.level,
     required this.name,
@@ -80,7 +80,7 @@ const Map<SideJobLevel, SideJobData> sideJobDataMap = {
     description: 'Berjualan produk secara online.',
     incomePerMinute: 10000,
     energyCostPerMinute: 3,
-    upgradeCost: 30000,
+    upgradeCost: 2000000,
     maxWorkMinutesPerDay: 120,
   ),
   SideJobLevel.investasi: SideJobData(
@@ -89,7 +89,7 @@ const Map<SideJobLevel, SideJobData> sideJobDataMap = {
     description: 'Berinvestasi di saham dan crypto.',
     incomePerMinute: 25000,
     energyCostPerMinute: 5,
-    upgradeCost: 15000,
+    upgradeCost: 10000000,
     maxWorkMinutesPerDay: 60,
     failureChance: 0.1,
   ),
@@ -103,7 +103,7 @@ class FoodData {
   final double energyRestore;
   final double? rewardBonus;
   final int? durationMinutes;
-  
+
   const FoodData({
     required this.id,
     required this.name,
@@ -164,11 +164,12 @@ const List<FoodData> canteenFoods = [
 
 class GameBalance {
   static const double energyMinimum = 0.0;
-  
+  static const double energyMaximum = 100.0;
+
   static const double startingMoney = 500000;
-  
-  static const double sppCost = 2000;
-  
+
+  static const double sppCost = 1000000;
+
   // Energy cost
   static const double energyCostPerSubChapter = 20.0;
   static const double energyCostPerQuiz = 20.0;
@@ -179,14 +180,14 @@ class GameBalance {
   static const int offlineRegenIntervalSeconds = 180;
   static const double offlineRegenAmount = 1.0;
   static const double maxOfflineRegenHours = 8.0;
-  
+
   // Trophies per activity
   static const int trophiesPerStudySession = 5;
   static const int trophiesPerPreTest = 20;
   static const int trophiesPerExamPass = 20;
   static const int trophiesPerUpgrade = 50;
   static const int trophiesPerSemesterComplete = 100;
-  
+
   // Arcade rewards
   static const double arcadeRewardPerAnswer = 5000.0;
   static const double arcadeEnergyCost = 10.0;

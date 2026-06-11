@@ -153,7 +153,7 @@ class GameManager extends ChangeNotifier with WidgetsBindingObserver {
         _startRegenTimer();
         
         if (!_isOffline) {
-          AcademicService().checkAndDownloadCurrentSemesterPdfs(_currentPlayer!);
+          AcademicService().checkAndDownloadBulkPdfs(_currentPlayer!);
           TriviaService.precacheCategories(_currentPlayer!.enabledTriviaCategories);
           FirestoreService().precacheAllLeaderboards();
         }
@@ -192,7 +192,7 @@ class GameManager extends ChangeNotifier with WidgetsBindingObserver {
         if (_currentPlayer != null) {
           TriviaService.precacheCategories(_currentPlayer!.enabledTriviaCategories);
           
-          AcademicService().checkAndDownloadCurrentSemesterPdfs(_currentPlayer!);
+          AcademicService().checkAndDownloadBulkPdfs(_currentPlayer!);
 
           FirestoreService().precacheAllLeaderboards();
         }
@@ -337,7 +337,7 @@ class GameManager extends ChangeNotifier with WidgetsBindingObserver {
       final regenAmount = intervals * GameBalance.offlineRegenAmount;
       final oldEnergy = _currentPlayer!.energy;
       
-      _currentPlayer!.energy = (_currentPlayer!.energy + regenAmount).clamp(0.0, 100.0);
+      _currentPlayer!.energy = (_currentPlayer!.energy + regenAmount).clamp(GameBalance.energyMinimum, GameBalance.energyMaximum);
       
       _currentPlayer!.lastOnlineTime = now;
       
@@ -383,7 +383,7 @@ class GameManager extends ChangeNotifier with WidgetsBindingObserver {
       if (secondsPassed > 0) {
         final totalGained = secondsPassed ~/ GameBalance.offlineRegenIntervalSeconds;
         if (totalGained > 0) {
-          _currentPlayer!.energy = (_currentPlayer!.energy + totalGained).clamp(0.0, 100.0);
+          _currentPlayer!.energy = (_currentPlayer!.energy + totalGained).clamp(GameBalance.energyMinimum, GameBalance.energyMaximum);
         }
         
         final remainder = secondsPassed % GameBalance.offlineRegenIntervalSeconds;
@@ -391,8 +391,8 @@ class GameManager extends ChangeNotifier with WidgetsBindingObserver {
         
         if (_secondsUntilNextRegen <= 0) {
           _secondsUntilNextRegen += GameBalance.offlineRegenIntervalSeconds;
-          if (_currentPlayer!.energy < 100) {
-            _currentPlayer!.energy = (_currentPlayer!.energy + 1).clamp(0.0, 100.0);
+          if (_currentPlayer!.energy < GameBalance.energyMaximum) {
+            _currentPlayer!.energy = (_currentPlayer!.energy + 1).clamp(GameBalance.energyMinimum, GameBalance.energyMaximum);
           }
         }
       }
@@ -470,7 +470,7 @@ class GameManager extends ChangeNotifier with WidgetsBindingObserver {
   Future<void> restoreEnergy(double amount) async {
     if (_currentPlayer == null) return;
     
-    _currentPlayer!.energy = (_currentPlayer!.energy + amount).clamp(0, 100);
+    _currentPlayer!.energy = (_currentPlayer!.energy + amount).clamp(GameBalance.energyMinimum, GameBalance.energyMaximum);
     await _saveStats();
     notifyListeners();
   }
@@ -594,7 +594,7 @@ class GameManager extends ChangeNotifier with WidgetsBindingObserver {
 
     _currentPlayer!.money -= food.price;
     
-    _currentPlayer!.energy = (_currentPlayer!.energy + food.energyRestore).clamp(0, 100);
+    _currentPlayer!.energy = (_currentPlayer!.energy + food.energyRestore).clamp(GameBalance.energyMinimum, GameBalance.energyMaximum);
     _currentPlayer!.lastUpdated = DateTime.now();
 
     if (food.rewardBonus != null && food.durationMinutes != null) {
@@ -612,7 +612,7 @@ class GameManager extends ChangeNotifier with WidgetsBindingObserver {
   // Method utilitas untuk pengelolaan ekonomi game yang digunakan lintas fitur.
   // Methods:
   //   - addTrophies()       : Tambah trophy + update mission progress
-  //   - deductEnergy()      : Kurangi energi (clamp 0-100)
+  //   - deductEnergy()      : Kurangi energi (clamp min-max)
   //   - startArcadeGame()   : Entry point arcade kemudian deduct 10 energy
   //   - addMoney()          : Tambah uang (dengan buff multiplier jika aktif)
   //   - addArcadeReward()   : Tambah reward arcade (money + mission tracking)
@@ -634,7 +634,7 @@ class GameManager extends ChangeNotifier with WidgetsBindingObserver {
     if (_currentPlayer == null) return false;
     if (_currentPlayer!.energy < amount) return false;
     
-    _currentPlayer!.energy = (_currentPlayer!.energy - amount).clamp(0.0, 100.0);
+    _currentPlayer!.energy = (_currentPlayer!.energy - amount).clamp(GameBalance.energyMinimum, GameBalance.energyMaximum);
     _currentPlayer!.lastUpdated = DateTime.now();
     await _saveStats();
     notifyListeners();
@@ -1006,7 +1006,7 @@ class GameManager extends ChangeNotifier with WidgetsBindingObserver {
     await refreshAcademicStats();
     await _saveCurrentPlayer();
 
-    AcademicService().checkAndDownloadCurrentSemesterPdfs(_currentPlayer!);
+    AcademicService().checkAndDownloadBulkPdfs(_currentPlayer!);
 
     notifyListeners();
     return true;

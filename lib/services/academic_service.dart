@@ -155,10 +155,10 @@ class AcademicService {
   // FITUR: PREDICTIVE PRE-FETCHING (Offline Readiness)
   // Otomatis download PDF modul untuk semester yang selesai, saat ini, dan mendatang.
   // Methods:
-  //   - checkAndDownloadCurrentSemesterPdfs(): Trigger download sN, sN+1, dan history
-  //   - downloadSemesterPdfs()               : Bulk download semua PDF per semester
+  //   - checkAndDownloadBulkPdfs(): Trigger download sN, sN+1, dan history
+  //   - downloadSemesterPdfs()    : Bulk download semua PDF per semester
   // ============================================================================
-  Future<void> checkAndDownloadCurrentSemesterPdfs(PlayerModel player) async {
+  Future<void> checkAndDownloadBulkPdfs(PlayerModel player) async {
     debugPrint('AcademicService: [PREDICTIVE] Syncing current semester: ${player.currentSemester.name.toUpperCase()}');
     await downloadSemesterPdfs(player.currentSemester);
     

@@ -63,7 +63,7 @@ class _AcademicScreenState extends State<AcademicScreen> {
             const Divider(color: Colors.white12, height: 1),
             const SizedBox(height: 12),
             Text(
-              'Are you sure you want to pay SPP for Semester $targetSemesterDisplay?\n\nTotal Amount: Rp ${GameBalance.sppCost.toInt().toString().replaceAllMapped(RegExp(r"(\d{1,3})(?=(\d{3})+(?!\d))"), (Match m) => "${m[1]}.")}',
+              'Are you sure you want to pay SPP for Semester $targetSemesterDisplay?\n\nTotal Amount: ${PlayerModel.formatCurrency(GameBalance.sppCost)}',
             ),
           ],
         ),
@@ -927,7 +927,7 @@ class _AcademicScreenState extends State<AcademicScreen> {
           ),
           const SizedBox(height: 8),
           Text(
-            'Amount Required: Rp ${GameBalance.sppCost.toInt().toString().replaceAllMapped(RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (Match m) => '${m[1]}.')}',
+            'Amount Required: ${PlayerModel.formatCurrency(GameBalance.sppCost)}',
             style: const TextStyle(color: Colors.white38, fontSize: 12),
           ),
           const SizedBox(height: 24),
