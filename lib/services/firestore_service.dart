@@ -25,6 +25,19 @@ class FirestoreService {
   Future<void> savePlayer(PlayerModel player, {bool force = false}) async {
     try {
       final playerRef = _firestore.collection(_playerCollection).doc(player.uid);
+      if (!force) {
+        final cloudDoc = await playerRef.get(const GetOptions(source: Source.server));
+        if (cloudDoc.exists && cloudDoc.data() != null) {
+          final cloudData = cloudDoc.data()!;
+          if (cloudData.containsKey('lastUpdated')) {
+            final cloudTime = DateTime.parse(cloudData['lastUpdated']);
+            if (cloudTime.isAfter(player.lastUpdated)) {
+              print('FirestoreService: Cloud data is newer (${cloudTime.toIso8601String()}) than local (${player.lastUpdated.toIso8601String()}). Sync required.');
+              throw Exception('CLOUD_DATA_NEWER');
+            }
+          }
+        }
+      }
       
       final batch = _firestore.batch();
       
