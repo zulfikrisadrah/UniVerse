@@ -1121,11 +1121,12 @@ class GameManager extends ChangeNotifier with WidgetsBindingObserver {
 
       updateMissionProgress(MissionType.academicActivity, 1);
 
+      if (scorePercent >= 0.7 && currentBest < 0.7) {
+        await addTrophies(GameBalance.trophiesPerStudySession);
+      }
+
       if (!progress.completedSubChapterIds.contains(subChapterId)) {
         progress.completedSubChapterIds.add(subChapterId);
-        if (scorePercent >= 0.7) {
-          await addTrophies(GameBalance.trophiesPerStudySession);
-        }
       }
     }
 
